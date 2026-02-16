@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smartdose | Voice-Based Medication Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero panel">
+      <p class="eyebrow">Healthcare Accessibility Technology</p>
+      <img class="product-logo" src="smartdose.jpg" alt="Smartdose logo">
+      <h1>Smartdose</h1>
+      <p class="hero-subtitle">Voice-Based Medication Assistant</p>
+      <p class="hero-text">
+        Empowering independence. Enhancing safety. Smartdose helps visually impaired and elderly users
+        confirm the right medication with clear spoken guidance from tactile buttons.
+      </p>
+      <div class="hero-points">
+        <span>Audible medication names</span>
+        <span>Dosage schedule reminders</span>
+        <span>Before/after meal instructions</span>
+        <span>Independent daily use</span>
+      </div>
+    </section>
+
+    <section class="layout">
+      <article class="panel narrative">
+        <h2>Why Smartdose Matters</h2>
+        <p>
+          Medication errors are preventable and can seriously impact health outcomes.
+          Traditional visual labels are difficult for many users with low vision, which creates
+          daily risk and dependence on caregivers.
+        </p>
+        <p>
+          Smartdose replaces label-reading with reliable voice prompts that are easy to trigger and easy to trust.
+          This approach supports safer medication routines and restores user confidence.
+        </p>
+
+        <h2>How It Works</h2>
+        <ul>
+          <li>Each button is linked to one medicine compartment.</li>
+          <li>Pressing a button plays a recorded medicine instruction.</li>
+          <li>Audio files are stored locally on the ESP32 (LittleFS).</li>
+          <li>This page configures the button-to-audio mapping in real time.</li>
+        </ul>
+
+        <h2>Who It Supports</h2>
+        <ul>
+          <li>Visually impaired users managing daily medication.</li>
+          <li>Elderly patients with multiple prescriptions.</li>
+          <li>Caregivers who need safer, simpler verification.</li>
+          <li>Healthcare teams promoting accessible assistive tools.</li>
+        </ul>
+      </article>
+
+      <section class="panel mapper" aria-label="Smartdose configuration">
+        <div class="mapper-head">
+          <h2>Smartdose Setup Console</h2>
+          <p>Hosted locally by the ESP32.</p>
+        </div>
+
+        <div class="connection-list" aria-live="polite">
+          <p class="small" id="mdnsLine"></p>
+          <p class="small" id="ipLine"></p>
+          <p class="small" id="btLine"></p>
+          <p class="small" id="preferredBtLine"></p>
+        </div>
+
+        <div class="bt-scan">
+          <button id="scanBtBtn" type="button">Scan Nearby Bluetooth Speakers</button>
+          <p class="small bt-scan-status" id="btScanStatus"></p>
+          <ul class="bt-device-list" id="btDeviceList"></ul>
+        </div>
+
+        <table class="mapping-table">
+          <thead>
+            <tr><th>Button</th><th>Medicine Audio</th><th>Preview</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+
+        <div class="toolbar">
+          <button id="saveBtn" type="button">Save Mapping</button>
+          <button id="rescanBtn" type="button">Rescan Audio Files</button>
+        </div>
+
+        <div class="status" id="status" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
